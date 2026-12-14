@@ -1,50 +1,58 @@
-# IVANDRA Glass TV Community
+# ![IVANDRA Glass TV Community](docs/glass-tv.svg)
 
-**Android TV launcher · Fire TV Stick 4K (1st generation) · Developer preview**
+<p align="center">
+  <a href="README.es.md"><strong>Castellano</strong></a> ·
+  <a href="#try-it-without-a-tv">Run the demo</a> ·
+  <a href="CONTRIBUTING.md">Build &amp; test</a> ·
+  <a href="docs/PRIVACY.md">Privacy</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
 
-[Castellano](README.es.md) · [Try the demo](#try-the-photo-exchange) · [Build and test](CONTRIBUTING.md) · [Privacy](docs/PRIVACY.md)
+**A quiet launcher for Fire TV Stick 4K.** Pin up to six apps. Leave the remote alone for 45 seconds and the controls fade away. The next press brings them back without opening anything.
 
-Pin up to six apps, set a personal wallpaper and let the controls hide after 45 seconds. The first remote gesture brings the controls back without launching an app. Open Glass TV like any other app. Amazon Home stays in place.
+![Android test render showing a clock and six sample apps against a twilight landscape](android/evidence/ui07/main-api28.png)
 
-![Android test render with a clock and six synthetic app shortcuts over a landscape](android/evidence/ui07/main-api28.png)
+*Developer preview · Android API 28 test render with sample apps and a synthetic landscape. Physical testing on the first-generation Stick is still pending.*
 
-*Automated Android render with sample apps and a synthetic background. The target Fire TV hardware still needs a hands-on test.*
+## From a photo to the big screen
 
-## Try the photo exchange
+1. **Frame it on Windows.** The [desktop assistant](windows-assistant/) lets you check the 16∶9 crop before it creates a fresh 1920 × 1080 JPEG without the original metadata. Your source file stays untouched.
+2. **Choose it on the TV.** Move the package manually, open [Glass TV](android/) like any other app and select the folder. Preview the image before confirming. The Android app has no Internet permission. The Home button still opens Amazon Home.
+3. **Check the receipt.** Import the TV’s receipt into the assistant to verify the result. A matching short code alone cannot confirm delivery.
 
-From the repository root, use Python 3.12 in a fresh virtual environment. The demo needs Pillow. It runs locally without Qt, a TV, ADB or a personal photo.
+## Try it without a TV
+
+See what happens when just one byte of the picture changes. From the project root, use a fresh Python 3.12 virtual environment.
 
 ```bash
 python -m pip install "Pillow>=10"
 python tools/demo.py
 ```
 
-The demo creates a sample image, frames it at 1920 × 1080 and packages it in a temporary directory. Look for these four results.
-
-| Step | Expected result | Meaning |
-| --- | --- | --- |
-| Desktop | `IMPORT_PENDING_ACK` | Preparing an image leaves delivery unconfirmed. |
-| Reference validator | `ACCEPTED` | The package passes the offline checks. |
-| Simulated receipt | `VERIFIED_ACCEPTED` | The simulated receipt matches this transfer. |
-| Changed JPEG | `HASH_MISMATCH` | A one-byte change is detected even if file size stays the same. |
-
-The demo removes its temporary files. It does not install software on a TV or test an actual transfer.
-
-## What is in this repository?
-
-| Component | Purpose |
+| Stage | Expected output |
 | --- | --- |
-| [Android launcher](android/) | Browse apps, organise favourites with a long press on OK, adjust the dock and preview a wallpaper. |
-| [Windows assistant](windows-assistant/) | Frame one photo in 16:9 and create a local JPEG and manifest. Transfer is manual. |
-| [Photo Exchange](photo-contract/) | Validate packages and receipts against version 0.2.0. Python and Android share 68 test cases. |
-| [Safe Optimizer](safe-optimizer/) | Optional read-only diagnostic tool. Its demo uses simulated devices. |
+| The desktop prepares a sample image and waits for confirmation | `IMPORT_PENDING_ACK` |
+| The reference validator checks the package | `ACCEPTED` |
+| A simulated receipt matches this transfer | `VERIFIED_ACCEPTED` |
+| The validator catches a one-byte edit | `HASH_MISMATCH` |
 
-## Hardware status
+**The final mismatch is intentional.** Look for `OK` at the end. The demo removes its temporary files and never contacts a device.
 
-The target is the first-generation Fire TV Stick 4K (AFTMM, API 25). Automated checks run without physical hardware. The most useful next test is whether the Fire OS folder picker can be operated entirely with the remote. Remote focus, photo confirmation, receipt export and reopening the app after sleep need physical verification. On-device framing controls are unfinished. Use the desktop assistant to frame the picture.
+## What needs testing
 
-If you can reproduce a problem, include your model, OS version and the shortest possible steps. Use the [report template](.github/ISSUE_TEMPLATE/bug.md) and synthetic images. Please keep device reports and personal files private.
+Can you select a local folder using only the Fire TV remote? The main target is the **first-generation Fire TV Stick 4K (AFTMM, API 25)**. Follow the [remote test checklist](docs/REMOTE.md) to check focus, import, receipt export and wake from sleep. For now, frame photos on the desktop.
 
-## Licensing
+[Report a bug](https://github.com/ivandrafilms/ivandra-glass-tv-community/issues/new?template=bug.md) in English or Spanish with a synthetic image. Keep personal photos, file paths and device logs private.
 
-The original code in this repository is available under the [MIT License](LICENSE). Third-party components retain their own licenses. See [dependencies and attribution](docs/THIRD_PARTY.md) before distributing builds.
+## For developers
+
+| Component | Where to start |
+| --- | --- |
+| [Android launcher](android/) | Long-press OK in the catalogue to pin favourites. Adjust the dock position and opacity. |
+| [Windows assistant](windows-assistant/) | Prepare one picture per package and track its receipt locally. |
+| [Photo Exchange 0.2.0](photo-contract/) | Compare the Python and Android readers using [68 shared cases](android/launcher/src/test/resources/shared/photo-exchange-fixtures-v0.2.0/). |
+| [Safe Optimizer](safe-optimizer/) | Explore optional read-only diagnostics using a simulated device. |
+
+**Automated checks** · [Android build, tests & lint](https://github.com/ivandrafilms/ivandra-glass-tv-community/actions/workflows/build-android.yml) · [Windows & Linux tests and packaging](https://github.com/ivandrafilms/ivandra-glass-tv-community/actions/workflows/build-windows.yml)
+
+Maintained by [@ivandrafilms](https://github.com/ivandrafilms). Original code is [MIT licensed](LICENSE). See [third-party notices](docs/THIRD_PARTY.md) before distributing builds.

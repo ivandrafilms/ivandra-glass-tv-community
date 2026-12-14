@@ -1,39 +1,58 @@
-# IVANDRA Glass TV Community
+# ![IVANDRA Glass TV Community](docs/glass-tv.svg)
 
-**Versión de desarrollo para Fire TV Stick 4K de primera generación**
+<p align="center">
+  <a href="README.md"><strong>English</strong></a> ·
+  <a href="#pruébalo-sin-televisor">Probar la demo</a> ·
+  <a href="CONTRIBUTING.md">Compilación y pruebas</a> ·
+  <a href="docs/PRIVACY.md">Privacidad</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
 
-[English](README.md) · [Pruebas y compilación](CONTRIBUTING.md) · [Privacidad](docs/PRIVACY.md)
+**Un menú para Fire TV Stick 4K que deja sitio a tus fotos.** Elige hasta seis aplicaciones favoritas. Tras 45 segundos sin tocar el mando, la barra se oculta. La primera pulsación la recupera sin abrir ninguna aplicación.
 
-Elige hasta seis aplicaciones favoritas y deja que tu foto ocupe la pantalla. Tras 45 segundos sin actividad, la barra se oculta. La primera pulsación del mando la recupera sin abrir una aplicación. Glass TV se abre como cualquier otra aplicación y conserva la pantalla de inicio de Amazon.
+![Prueba en Android con reloj y seis aplicaciones de ejemplo sobre un paisaje al anochecer](android/evidence/ui07/main-api28.png)
 
-![Prueba de interfaz Android con seis aplicaciones simuladas sobre un paisaje](android/evidence/ui07/main-api28.png)
+*Versión en desarrollo · Imagen de una prueba en Android API 28 con aplicaciones y paisaje simulados. Falta probarla en un Fire TV Stick de primera generación.*
 
-*Imagen de una prueba de Android con aplicaciones y fondo simulados. Falta comprobar el funcionamiento en el Fire TV físico.*
+## Del ordenador al televisor
+
+1. **Encuadra la foto en Windows.** El [asistente](windows-assistant/) permite revisar el recorte 16∶9 y crea un JPEG de 1920 × 1080 sin los metadatos de origen. Conservas el archivo original intacto.
+2. **Elige el fondo en el televisor.** Pasa la carpeta manualmente, abre [Glass TV](android/) como cualquier otra aplicación y selecciona la carpeta. Revisa la foto antes de confirmarla. La aplicación Android carece de permiso de Internet. El botón de inicio sigue abriendo la pantalla de Amazon.
+3. **Comprueba la entrega.** Si el televisor permite exportar el recibo, cárgalo en el asistente. El código corto identifica la operación, pero por sí solo no confirma la entrega.
 
 ## Pruébalo sin televisor
 
-En la carpeta principal del proyecto, abre un entorno virtual con Python 3.12 y ejecuta estos comandos.
+¿Qué ocurre si cambia un solo byte de la foto? Abre un entorno virtual con Python 3.12 en la carpeta principal del proyecto y ejecuta estos comandos.
 
 ```bash
 python -m pip install "Pillow>=10"
 python tools/demo.py
 ```
 
-La demo genera una imagen de prueba, la encuadra a 1920 × 1080 y crea un paquete temporal. Comprueba que queda pendiente de confirmación, valida el paquete y simula un recibo correcto. Después cambia un byte de la imagen. Si aparece `HASH_MISMATCH` seguido de `OK`, el programa ha detectado el cambio. Al terminar elimina los archivos temporales.
+| Paso | Resultado esperado |
+| --- | --- |
+| El asistente prepara una imagen de prueba y espera confirmación | `IMPORT_PENDING_ACK` |
+| El validador comprueba el paquete | `ACCEPTED` |
+| El recibo simulado corresponde a ese envío | `VERIFIED_ACCEPTED` |
+| El validador detecta el cambio de un byte | `HASH_MISMATCH` |
 
-## Cómo funciona
-
-1. En [Android](android/), mantén pulsado OK en el catálogo para elegir las aplicaciones favoritas. Ajusta la posición de la barra y su opacidad.
-2. En el [asistente de Windows](windows-assistant/), elige una foto, revisa el recorte 16:9 y prepara el paquete. La foto original se conserva.
-3. [Photo Exchange](photo-contract/) comprueba la imagen y el manifiesto. El traslado de la carpeta es manual. En Android se previsualiza la imagen antes de aceptarla.
-4. Si el dispositivo permite exportar el recibo, cárgalo en el asistente. El código corto identifica la operación, pero por sí solo no confirma la recepción.
-
-[Safe Optimizer](safe-optimizer/) permite consultar datos del dispositivo en modo de solo lectura y dispone de una demostración con datos simulados.
+**La última discrepancia es intencionada.** Si todo ha ido bien, verás `OK` al final. La demo borra los archivos temporales y funciona sin conectarse a ningún dispositivo.
 
 ## Qué queda por probar
 
-El modelo objetivo es el AFTMM de primera generación, API 25. Falta comprobar con el mando físico la selección de carpetas en Fire OS, la navegación, la confirmación de la foto, la exportación del recibo y la vuelta del reposo. El encuadre en el televisor está pendiente de desarrollo. De momento, prepara el recorte en el ordenador.
+¿Puedes elegir una carpeta local usando solo el mando? El modelo de referencia es el **Fire TV Stick 4K de primera generación (AFTMM, API 25)**. La [guía de pruebas con el mando](docs/REMOTE.md#castellano) cubre la navegación, la importación, la exportación del recibo y la vuelta del reposo. De momento, el encuadre se ajusta en el ordenador.
 
-Para comunicar un fallo, indica el modelo, la versión y los pasos para reproducirlo en la [plantilla de incidencias](.github/ISSUE_TEMPLATE/bug.md). Usa imágenes sintéticas y evita adjuntar datos personales.
+Puedes [comunicar un fallo](https://github.com/ivandrafilms/ivandra-glass-tv-community/issues/new?template=bug.md) en castellano o en inglés. Utiliza una imagen de prueba y evita publicar fotos personales, rutas de archivos o registros del dispositivo.
 
-El código propio de este repositorio se distribuye bajo la [licencia MIT](LICENSE). Los componentes de terceros conservan sus licencias. Consulta las [notas de terceros](docs/THIRD_PARTY.md) antes de redistribuir compilaciones.
+## Para desarrolladores
+
+| Componente | Por dónde empezar |
+| --- | --- |
+| [Aplicación Android](android/) | Mantén pulsado OK en el catálogo para elegir favoritos. Ajusta la posición y la opacidad de la barra. |
+| [Asistente de Windows](windows-assistant/) | Prepara una imagen por paquete y comprueba su recibo en el ordenador. |
+| [Photo Exchange 0.2.0](photo-contract/) | Compara los lectores de Python y Android con [68 casos compartidos](android/launcher/src/test/resources/shared/photo-exchange-fixtures-v0.2.0/). |
+| [Safe Optimizer](safe-optimizer/) | Explora el diagnóstico opcional de solo lectura con un dispositivo simulado. |
+
+**Pruebas automáticas** · [Compilación y pruebas de Android](https://github.com/ivandrafilms/ivandra-glass-tv-community/actions/workflows/build-android.yml) · [Pruebas de Windows y Linux y empaquetado](https://github.com/ivandrafilms/ivandra-glass-tv-community/actions/workflows/build-windows.yml)
+
+Mantenimiento a cargo de [@ivandrafilms](https://github.com/ivandrafilms). El código propio se distribuye bajo [licencia MIT](LICENSE). Consulta las [licencias de terceros](docs/THIRD_PARTY.md) antes de redistribuir compilaciones.
