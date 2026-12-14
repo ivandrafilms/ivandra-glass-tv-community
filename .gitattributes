@@ -1,0 +1,26 @@
+# IVANDRA GLASS TV · ficheros verificados byte a byte (SHA-256)
+#
+# Los esquemas Photo Exchange 0.2.0 se verifican por SHA-256 (procedencia).
+# Git no debe convertir nunca sus finales de línea: en Windows
+# (core.autocrlf=true, que es el valor por defecto de GitHub Desktop y de los
+# runners windows-latest) pasarían de LF a CRLF y su SHA-256 cambiaría.
+# Con -text se extraen en cualquier sistema exactamente con los bytes del repositorio.
+windows-assistant/packaging/direccion-schemas/*.json  -text
+photo-contract/schemas/*.schema.json                  -text
+# The Android integration tests consume exact, sometimes intentionally invalid bytes.
+android/launcher/src/test/resources/shared/** -text
+android/contracts/*.json -text
+contracts/*.json -text
+android/gradlew text eol=lf
+
+# Keep internal handoff notes and old build reports out of source archives.
+/GUIA_PUBLICACION.md export-ignore
+/SNAPSHOT-PROVENANCE.json export-ignore
+/INTEGRATION-QA-*.md export-ignore
+/android/provenance export-ignore
+/android/*-*.md export-ignore
+/android/evidence/** export-ignore
+/android/evidence/ui07 -export-ignore
+/android/evidence/ui07/main-api28.png -export-ignore
+/safe-optimizer/docs/CONTRATO_FOTOS_BORRADOR.md export-ignore
+/safe-optimizer/docs/RESULTADOS_PRUEBAS.md export-ignore

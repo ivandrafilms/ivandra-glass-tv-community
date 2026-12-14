@@ -1,0 +1,36 @@
+# Private user inputs, credentials and release signing (never commit)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+local.properties
+**/.gradle/
+**/build/
+**/dist/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv*/
+**/.idea/
+**/.DS_Store
+**/Documentos/IVANDRA/
+**/user-photos/
+**/family-photos/
+**/paquetes-privados/
+**/envios.json
+# Keep tracked synthetic test JPEG/PNG fixtures; do not add personal family images.
+# Local diagnostics, personal transfers and compiled artefacts
+**/paquetes/
+**/informe*.json
+**/informe*.html
+**/selftest-*.json
+**/fixtures-out/
+*.apk
+*.aab
+*.exe
+*.zip
+*.pyc
