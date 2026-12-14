@@ -1,0 +1,7 @@
+{
+  "case": "bytes-no-coinciden",
+  "phase": "hash",
+  "status": "REJECTED",
+  "code": "HASH_MISMATCH",
+  "note": ""
+}

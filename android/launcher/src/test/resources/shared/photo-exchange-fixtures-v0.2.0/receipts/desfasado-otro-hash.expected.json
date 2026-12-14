@@ -1,0 +1,6 @@
+{
+  "case": "desfasado-otro-hash",
+  "against": "exchange/valido-1/manifest.json",
+  "windows_status": "ACK_INVALID",
+  "note": "mismo id, otro manifiesto"
+}

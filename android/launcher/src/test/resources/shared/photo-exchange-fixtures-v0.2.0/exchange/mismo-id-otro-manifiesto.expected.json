@@ -1,0 +1,7 @@
+{
+  "case": "mismo-id-otro-manifiesto",
+  "phase": "completo",
+  "status": "ACCEPTED",
+  "code": "OK",
+  "note": "válido solo; CONFLICT tras valido-1"
+}

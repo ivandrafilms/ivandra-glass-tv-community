@@ -1,0 +1,6 @@
+{
+  "case": "aceptado-sin-fotos",
+  "against": "exchange/valido-1/manifest.json",
+  "windows_status": "ACK_INVALID",
+  "note": ""
+}

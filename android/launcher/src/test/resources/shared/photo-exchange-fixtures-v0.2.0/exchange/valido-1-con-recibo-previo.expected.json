@@ -1,0 +1,7 @@
+{
+  "case": "valido-1-con-recibo-previo",
+  "phase": "completo",
+  "status": "ACCEPTED",
+  "code": "OK",
+  "note": "receipt.json no forma parte del lote"
+}

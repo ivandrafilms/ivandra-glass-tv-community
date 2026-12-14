@@ -1,0 +1,6 @@
+{
+  "case": "aceptado-code-no-ok",
+  "against": "exchange/valido-1/manifest.json",
+  "windows_status": "ACK_INVALID",
+  "note": ""
+}

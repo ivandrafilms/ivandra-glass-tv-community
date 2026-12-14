@@ -1,0 +1,7 @@
+{
+  "case": "manifiesto-mayor-16KiB",
+  "phase": "manifiesto",
+  "status": "REJECTED",
+  "code": "BAD_MANIFEST",
+  "note": ""
+}

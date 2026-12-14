@@ -1,0 +1,9 @@
+package com.ivandra.glasstv;
+import org.junit.*;import org.junit.runner.RunWith;import org.robolectric.*;import org.robolectric.annotation.*;import org.robolectric.shadows.ShadowDialog;import org.robolectric.android.controller.ActivityController;import android.app.*;import android.content.*;import java.lang.reflect.*;import static org.junit.Assert.*;
+@RunWith(RobolectricTestRunner.class) @Config(sdk=25)
+public class PhotoUiApi25Test {
+ void call(MainActivity a,String n)throws Exception{Method m=MainActivity.class.getDeclaredMethod(n);m.setAccessible(true);m.invoke(a);}
+ @Test public void api25TreeIntentReadOnly()throws Exception{try(ActivityController<MainActivity> c=Robolectric.buildActivity(MainActivity.class).setup()){call(c.get(),"choosePhotoTree");AlertDialog d=(AlertDialog)ShadowDialog.getLatestDialog();d.getButton(-1).performClick();Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();Intent i=Shadows.shadowOf(c.get()).getNextStartedActivityForResult().intent;assertEquals(Intent.ACTION_OPEN_DOCUMENT_TREE,i.getAction());assertEquals(0,i.getFlags()&Intent.FLAG_GRANT_WRITE_URI_PERMISSION);}}
+ @Test public void api25CancelNeverLaunchesTree()throws Exception{try(ActivityController<MainActivity> c=Robolectric.buildActivity(MainActivity.class).setup()){call(c.get(),"choosePhotoTree");((AlertDialog)ShadowDialog.getLatestDialog()).getButton(-2).performClick();Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();assertNull(Shadows.shadowOf(c.get()).getNextStartedActivityForResult());}}
+ @Test public void api25ExportIsCreateDocument()throws Exception{try(ActivityController<MainActivity> c=Robolectric.buildActivity(MainActivity.class).setup()){call(c.get(),"exportReceipt");((AlertDialog)ShadowDialog.getLatestDialog()).getButton(-1).performClick();Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();assertEquals(Intent.ACTION_CREATE_DOCUMENT,Shadows.shadowOf(c.get()).getNextStartedActivityForResult().intent.getAction());}}
+}

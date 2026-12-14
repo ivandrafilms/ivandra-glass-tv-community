@@ -1,0 +1,134 @@
+{
+  "$id": "urn:ivandra:photo-manifest:0.2.0",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "createdBy": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$",
+      "type": "string"
+    },
+    "photos": {
+      "items": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "p1"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "file": {
+                  "const": "photo-1.jpg"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "p2"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "file": {
+                  "const": "photo-2.jpg"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "p3"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "file": {
+                  "const": "photo-3.jpg"
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "bytes": {
+            "maximum": 2097152,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "file": {
+            "enum": [
+              "photo-1.jpg",
+              "photo-2.jpg",
+              "photo-3.jpg"
+            ]
+          },
+          "height": {
+            "const": 1080
+          },
+          "id": {
+            "enum": [
+              "p1",
+              "p2",
+              "p3"
+            ]
+          },
+          "mime": {
+            "const": "image/jpeg"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "width": {
+            "const": 1920
+          }
+        },
+        "required": [
+          "id",
+          "file",
+          "mime",
+          "width",
+          "height",
+          "bytes",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "protocol": {
+      "const": "ivandra-photo"
+    },
+    "transferId": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "version": {
+      "const": "0.2.0"
+    }
+  },
+  "required": [
+    "protocol",
+    "version",
+    "transferId",
+    "createdBy",
+    "photos"
+  ],
+  "title": "IVANDRA Photo Exchange manifest v0.2.0",
+  "type": "object"
+}

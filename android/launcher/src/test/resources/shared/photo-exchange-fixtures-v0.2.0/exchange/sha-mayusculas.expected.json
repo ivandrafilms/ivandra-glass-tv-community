@@ -1,0 +1,7 @@
+{
+  "case": "sha-mayusculas",
+  "phase": "esquema",
+  "status": "REJECTED",
+  "code": "BAD_MANIFEST",
+  "note": ""
+}

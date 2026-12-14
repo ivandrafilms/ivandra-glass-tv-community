@@ -1,0 +1,7 @@
+{
+  "case": "indice-no-corresponde",
+  "phase": "esquema",
+  "status": "REJECTED",
+  "code": "BAD_MANIFEST",
+  "note": "photos[0] debe ser p1"
+}

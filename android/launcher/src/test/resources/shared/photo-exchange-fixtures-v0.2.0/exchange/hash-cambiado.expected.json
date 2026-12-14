@@ -1,0 +1,7 @@
+{
+  "case": "hash-cambiado",
+  "phase": "hash",
+  "status": "REJECTED",
+  "code": "HASH_MISMATCH",
+  "note": ""
+}

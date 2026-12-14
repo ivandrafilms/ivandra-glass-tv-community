@@ -1,0 +1,44 @@
+{
+  "protocol": "ivandra-photo",
+  "version": "0.2.0",
+  "transferId": "5dabf743-eec5-4d89-b413-8a13cd1966bc",
+  "createdBy": "ivandra-windows/0.2.0-fixture",
+  "photos": [
+    {
+      "id": "p1",
+      "file": "photo-1.jpg",
+      "mime": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 52485,
+      "sha256": "4ef499737324809681d036dd15ef0cb7e3d5359d82bfa4088b82977109e3aa54"
+    },
+    {
+      "id": "p2",
+      "file": "photo-2.jpg",
+      "mime": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 48524,
+      "sha256": "3a7b663ea1eec802c5595649161b93af870ef13ccf5c3ac9271568301e54302b"
+    },
+    {
+      "id": "p3",
+      "file": "photo-3.jpg",
+      "mime": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 44006,
+      "sha256": "165e708fa2f0fad2fcbc8ff08f421c6ecf95f5a7e12e7ce357705f218d3f41c7"
+    },
+    {
+      "id": "p4",
+      "file": "photo-4.jpg",
+      "mime": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 52485,
+      "sha256": "4ef499737324809681d036dd15ef0cb7e3d5359d82bfa4088b82977109e3aa54"
+    }
+  ]
+}

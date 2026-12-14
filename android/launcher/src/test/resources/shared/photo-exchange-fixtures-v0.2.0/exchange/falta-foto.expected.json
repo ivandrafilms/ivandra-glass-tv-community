@@ -1,0 +1,7 @@
+{
+  "case": "falta-foto",
+  "phase": "archivos",
+  "status": "REJECTED",
+  "code": "BAD_MANIFEST",
+  "note": ""
+}

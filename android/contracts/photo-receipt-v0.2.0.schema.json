@@ -1,0 +1,143 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:ivandra:photo-receipt:0.2.0",
+  "title": "IVANDRA Photo Exchange receipt v0.2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "version",
+    "transferId",
+    "manifestSha256",
+    "status",
+    "code",
+    "photos"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "ivandra-photo-receipt"
+    },
+    "version": {
+      "const": "0.2.0"
+    },
+    "transferId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "manifestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "status": {
+      "enum": [
+        "ACCEPTED",
+        "ALREADY_ACCEPTED",
+        "REJECTED"
+      ]
+    },
+    "code": {
+      "enum": [
+        "OK",
+        "BAD_VERSION",
+        "BAD_MANIFEST",
+        "TOO_LARGE",
+        "HASH_MISMATCH",
+        "BAD_IMAGE",
+        "BAD_DIMENSIONS",
+        "NO_PERMISSION",
+        "USER_CANCELLED",
+        "STORAGE_ERROR",
+        "CONFLICT",
+        "TOO_MANY_PHOTOS"
+      ]
+    },
+    "photos": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "code"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "p1",
+              "p2",
+              "p3"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "BAD_VERSION",
+              "BAD_MANIFEST",
+              "TOO_LARGE",
+              "HASH_MISMATCH",
+              "BAD_IMAGE",
+              "BAD_DIMENSIONS",
+              "NO_PERMISSION",
+              "USER_CANCELLED",
+              "STORAGE_ERROR",
+              "CONFLICT",
+              "TOO_MANY_PHOTOS"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ACCEPTED",
+              "ALREADY_ACCEPTED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "const": "OK"
+          },
+          "photos": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "code": {
+                  "const": "OK"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "REJECTED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "not": {
+              "const": "OK"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

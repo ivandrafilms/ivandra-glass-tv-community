@@ -1,0 +1,7 @@
+# Dependencias directas (legible). Para construir se usa requirements-win64.lock (versiones y hashes exactos).
+PySide6-Essentials==6.12.0
+Pillow==13.0.0
+jsonschema==4.26.0
+pyinstaller==6.22.3
+pytest==9.1.1
+pytest-qt==4.5.0

@@ -1,0 +1,7 @@
+{
+  "case": "clave-foto-desconocida",
+  "phase": "esquema",
+  "status": "REJECTED",
+  "code": "BAD_MANIFEST",
+  "note": "fit ya no existe"
+}

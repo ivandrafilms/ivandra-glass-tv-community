@@ -1,0 +1,7 @@
+{
+  "case": "dimensiones-declaradas",
+  "phase": "esquema",
+  "status": "REJECTED",
+  "code": "BAD_DIMENSIONS",
+  "note": ""
+}

@@ -1,0 +1,7 @@
+{
+  "case": "uuid-mayusculas",
+  "phase": "esquema",
+  "status": "REJECTED",
+  "code": "BAD_MANIFEST",
+  "note": ""
+}

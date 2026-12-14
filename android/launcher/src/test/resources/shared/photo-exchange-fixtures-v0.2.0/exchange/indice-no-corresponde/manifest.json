@@ -1,0 +1,17 @@
+{
+  "protocol": "ivandra-photo",
+  "version": "0.2.0",
+  "transferId": "5dabf743-eec5-4d89-b413-8a13cd1966bc",
+  "createdBy": "ivandra-windows/0.2.0-fixture",
+  "photos": [
+    {
+      "id": "p2",
+      "file": "photo-2.jpg",
+      "mime": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 52485,
+      "sha256": "4ef499737324809681d036dd15ef0cb7e3d5359d82bfa4088b82977109e3aa54"
+    }
+  ]
+}

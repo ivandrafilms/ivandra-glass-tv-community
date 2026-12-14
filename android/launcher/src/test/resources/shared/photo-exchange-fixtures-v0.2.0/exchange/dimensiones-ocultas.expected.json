@@ -1,0 +1,7 @@
+{
+  "case": "dimensiones-ocultas",
+  "phase": "imagen",
+  "status": "REJECTED",
+  "code": "BAD_DIMENSIONS",
+  "note": "el manifiesto miente"
+}

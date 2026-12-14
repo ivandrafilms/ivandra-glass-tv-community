@@ -1,0 +1,40 @@
+name: IVANDRA Android C08 API25 — build and tests
+on:
+  push:
+    paths: ['android/**', 'contracts/**', '.github/workflows/build-android.yml']
+  pull_request:
+    paths: ['android/**', 'contracts/**', '.github/workflows/build-android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build / JUnit / lint (no real device tests)
+        run: bash ./gradlew --no-daemon :launcher:assembleDebug :launcher:testDebugUnitTest :launcher:lintDebug
+      - name: SHA-256 of debug APK
+        run: sha256sum launcher/build/outputs/apk/debug/*.apk > debug-apk-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-c08-api25-debug-and-evidence
+          path: |
+            android/launcher/build/outputs/apk/debug/*.apk
+            android/debug-apk-sha256.txt
+            android/launcher/build/reports/
+            android/launcher/build/test-results/

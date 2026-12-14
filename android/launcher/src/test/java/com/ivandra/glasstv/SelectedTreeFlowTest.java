@@ -1,0 +1,41 @@
+package com.ivandra.glasstv;
+import com.ivandra.glasstv.photo.*;import org.junit.*;import org.junit.runner.RunWith;import org.robolectric.*;import org.robolectric.annotation.*;import org.robolectric.android.controller.ActivityController;import org.robolectric.shadows.ShadowContentResolver;import android.app.*;import android.content.*;import android.content.pm.ProviderInfo;import android.database.*;import android.net.Uri;import android.os.*;import android.provider.DocumentsContract;import java.io.*;import java.nio.file.*;import java.lang.reflect.*;import static org.junit.Assert.*;
+@RunWith(RobolectricTestRunner.class) @Config(sdk=28) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+public class SelectedTreeFlowTest {
+ static final String AUTH="ivandra.synthetic.fullflow";Provider provider;PhotoImportStore store;ActivityController<MainActivity> controller;
+ static class Provider extends ContentProvider {File fixture=new File("src/test/resources/shared/photo-exchange-fixtures-v0.2.0/exchange/valido-1");File receipt;boolean denyExport;java.util.concurrent.CountDownLatch imageOpened,releaseImage;
+  public boolean onCreate(){return true;}public String getType(Uri uri){return "application/json";}
+  public Cursor query(Uri uri,String[] columns,String selection,String[] args,String order){MatrixCursor c=new MatrixCursor(columns);for(String name:new String[]{"manifest.json","photo-1.jpg"}){Object[] row=new Object[columns.length];for(int i=0;i<columns.length;i++){if(columns[i].equals(DocumentsContract.Document.COLUMN_DOCUMENT_ID)||columns[i].equals(DocumentsContract.Document.COLUMN_DISPLAY_NAME))row[i]=name;else row[i]=name.endsWith("jpg")?"image/jpeg":"application/json";}c.addRow(row);}return c;}
+  public ParcelFileDescriptor openFile(Uri uri,String mode)throws FileNotFoundException{String name=uri.getLastPathSegment();if(name.equals("photo-1.jpg")&&imageOpened!=null){imageOpened.countDown();try{if(!releaseImage.await(3,java.util.concurrent.TimeUnit.SECONDS))throw new FileNotFoundException("test gate timeout");}catch(InterruptedException e){Thread.currentThread().interrupt();throw new FileNotFoundException("test interrupted");}}if(name.equals("receipt.json")){if(denyExport)throw new SecurityException("synthetic denied export");return ParcelFileDescriptor.open(receipt,mode.contains("w")?ParcelFileDescriptor.MODE_WRITE_ONLY|ParcelFileDescriptor.MODE_CREATE|ParcelFileDescriptor.MODE_TRUNCATE:ParcelFileDescriptor.MODE_READ_ONLY);}return ParcelFileDescriptor.open(new File(fixture,name),ParcelFileDescriptor.MODE_READ_ONLY);}
+  public Uri insert(Uri uri,ContentValues v){throw new UnsupportedOperationException();}public int delete(Uri uri,String s,String[] a){throw new UnsupportedOperationException();}public int update(Uri uri,ContentValues v,String s,String[] a){throw new UnsupportedOperationException();}
+ }
+ Object field(String name)throws Exception{Field f=MainActivity.class.getDeclaredField(name);f.setAccessible(true);return f.get(controller.get());}
+ @Before public void setup()throws Exception{provider=new Provider();provider.receipt=File.createTempFile("ivandra-flow-receipt-",".json");ProviderInfo info=new ProviderInfo();info.authority=AUTH;info.exported=true;provider.attachInfo(RuntimeEnvironment.getApplication(),info);ShadowContentResolver.registerProviderInternal(AUTH,provider);controller=Robolectric.buildActivity(MainActivity.class).setup().visible();pump(15);store=new PhotoImportStore(Files.createTempDirectory("ivandra-fullflow-private-").toFile(),p->{},d->{});Field f=MainActivity.class.getDeclaredField("photoStore");f.setAccessible(true);f.set(controller.get(),store);}
+ void pump(int cycles)throws Exception{for(int i=0;i<cycles;i++){Shadows.shadowOf(Looper.getMainLooper()).idle();Thread.sleep(10);}}
+ AlertDialog selected()throws Exception{controller.get().onActivityResult(701,Activity.RESULT_OK,new Intent().setData(DocumentsContract.buildTreeDocumentUri(AUTH,"selected")));for(int i=0;i<300;i++){pump(1);AlertDialog d=(AlertDialog)field("panel");if(d!=null&&d.isShowing())return d;}throw new AssertionError("preview missing");}
+ void finished()throws Exception{for(int i=0;i<300;i++){pump(1);if(!(Boolean)field("importing"))return;}throw new AssertionError("import worker hung");}
+ @After public void tearDown(){if(controller!=null)try{controller.pause().stop().destroy();}catch(Exception ignored){}}
+ @Test public void selectedTreeConfirmActivatesThenExportsExactReceipt()throws Exception{AlertDialog d=selected();d.getButton(-1).performClick();finished();assertNotNull(store.checkedActiveImage());assertNotNull(field("bitmap"));byte[] expected=store.committedReceipt().getBytes(java.nio.charset.StandardCharsets.UTF_8);controller.get().onActivityResult(702,Activity.RESULT_OK,new Intent().setData(Uri.parse("content://"+AUTH+"/receipt.json")));for(int i=0;i<300&&provider.receipt.length()==0;i++)pump(1);pump(10);assertArrayEquals(expected,Files.readAllBytes(provider.receipt.toPath()));}
+ @Test public void selectedTreeCancelHasNoCommitOrReceipt()throws Exception{selected().getButton(-2).performClick();finished();assertNull(store.activeImage());try{store.committedReceipt();fail();}catch(IOException e){assertEquals("MISSING_ACTIVE",e.getMessage());}}
+ @Test public void pauseDuringSelectedPreviewCancelsWithoutCommit()throws Exception{selected();controller.pause();finished();assertNull(store.activeImage());controller.resume();pump(10);assertNull(store.activeImage());}
+ @Test public void exportPermissionFailureKeepsPrivateCommitRecoverable()throws Exception{selected().getButton(-1).performClick();finished();File active=store.activeImage();provider.denyExport=true;controller.get().onActivityResult(702,Activity.RESULT_OK,new Intent().setData(Uri.parse("content://"+AUTH+"/receipt.json")));pump(30);assertEquals(0,provider.receipt.length());assertEquals(active,store.activeImage());assertNotNull(store.committedReceipt());}
+
+ @Test public void pauseBeforePreviewAppearsCannotCreateHiddenConfirmation()throws Exception{controller.get().onActivityResult(701,Activity.RESULT_OK,new Intent().setData(DocumentsContract.buildTreeDocumentUri(AUTH,"selected")));controller.pause();finished();assertNull(store.activeImage());assertNull(field("panel"));controller.resume();pump(10);assertNull(store.activeImage());}
+
+ @Test public void loadingAlreadyDisplayedCommitDoesNotReplaceBitmap()throws Exception{selected().getButton(-1).performClick();finished();pump(20);Object old=field("bitmap");assertNotNull(old);Method load=MainActivity.class.getDeclaredMethod("loadCommittedPhoto");load.setAccessible(true);load.invoke(controller.get());pump(30);assertSame(old,field("bitmap"));assertFalse(((android.graphics.Bitmap)old).isRecycled());}
+
+ @Test public void pauseResumeWhileSourceBlockedCannotReviveAbandonedImport()throws Exception{
+  provider.imageOpened=new java.util.concurrent.CountDownLatch(1);provider.releaseImage=new java.util.concurrent.CountDownLatch(1);
+  controller.get().onActivityResult(701,Activity.RESULT_OK,new Intent().setData(DocumentsContract.buildTreeDocumentUri(AUTH,"selected")));
+  assertTrue("worker reached source",provider.imageOpened.await(3,java.util.concurrent.TimeUnit.SECONDS));
+  controller.pause();controller.resume();provider.releaseImage.countDown();for(int i=0;i<300&&(Boolean)field("importing")&&field("panel")==null;i++)pump(1);
+  assertNull("no late confirmation after pause/resume",field("panel"));finished();assertNull(store.activeImage());
+  try{store.committedReceipt();fail();}catch(IOException e){assertEquals("MISSING_ACTIVE",e.getMessage());}
+ }
+ @Test public void explicitReselectionAfterPauseCancellationCanImport()throws Exception{
+  provider.imageOpened=new java.util.concurrent.CountDownLatch(1);provider.releaseImage=new java.util.concurrent.CountDownLatch(1);
+  controller.get().onActivityResult(701,Activity.RESULT_OK,new Intent().setData(DocumentsContract.buildTreeDocumentUri(AUTH,"selected")));
+  assertTrue(provider.imageOpened.await(3,java.util.concurrent.TimeUnit.SECONDS));controller.pause();controller.resume();provider.releaseImage.countDown();finished();
+  provider.imageOpened=null;provider.releaseImage=null;selected().getButton(-1).performClick();finished();assertNotNull(store.checkedActiveImage());assertNotNull(store.committedReceipt());
+ }
+}

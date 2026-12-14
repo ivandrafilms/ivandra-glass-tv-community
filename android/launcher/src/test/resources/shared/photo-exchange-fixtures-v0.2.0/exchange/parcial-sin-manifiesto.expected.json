@@ -1,0 +1,7 @@
+{
+  "case": "parcial-sin-manifiesto",
+  "phase": "archivos",
+  "status": "REJECTED",
+  "code": "BAD_MANIFEST",
+  "note": "staging .partial incompleto"
+}

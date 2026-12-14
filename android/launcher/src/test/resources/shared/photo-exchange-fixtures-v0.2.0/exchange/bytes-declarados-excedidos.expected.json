@@ -1,0 +1,7 @@
+{
+  "case": "bytes-declarados-excedidos",
+  "phase": "limites",
+  "status": "REJECTED",
+  "code": "TOO_LARGE",
+  "note": "más de 2 MiB"
+}

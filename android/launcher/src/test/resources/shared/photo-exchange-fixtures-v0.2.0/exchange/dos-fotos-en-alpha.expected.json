@@ -1,0 +1,7 @@
+{
+  "case": "dos-fotos-en-alpha",
+  "phase": "esquema",
+  "status": "REJECTED",
+  "code": "TOO_MANY_PHOTOS",
+  "note": "el esquema lo admite, la alpha no"
+}

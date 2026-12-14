@@ -1,0 +1,48 @@
+[
+  {
+    "name": "reintento-identico",
+    "steps": [
+      [
+        "valido-1",
+        "ACCEPTED",
+        "OK"
+      ],
+      [
+        "valido-1",
+        "ALREADY_ACCEPTED",
+        "OK"
+      ]
+    ]
+  },
+  {
+    "name": "conflicto-mismo-id",
+    "steps": [
+      [
+        "valido-1",
+        "ACCEPTED",
+        "OK"
+      ],
+      [
+        "mismo-id-otro-manifiesto",
+        "REJECTED",
+        "CONFLICT"
+      ]
+    ]
+  },
+  {
+    "name": "sustitucion",
+    "steps": [
+      [
+        "valido-1",
+        "ACCEPTED",
+        "OK"
+      ],
+      [
+        "valido-1-otra",
+        "ACCEPTED",
+        "OK"
+      ]
+    ],
+    "note": "alpha: la segunda sustituye el fondo activo tras su commit"
+  }
+]

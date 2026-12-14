@@ -1,0 +1,7 @@
+{
+  "case": "exif-presente",
+  "phase": "imagen",
+  "status": "REJECTED",
+  "code": "BAD_IMAGE",
+  "note": ""
+}

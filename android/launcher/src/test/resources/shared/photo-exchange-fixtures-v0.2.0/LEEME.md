@@ -1,0 +1,3 @@
+# Fixtures SINTÉTICOS · IVANDRA Photo Exchange v0.2.0
+
+Formato único `ivandra-photo` 0.2.0 (`photos[]`, exactamente una foto en la alpha). Imágenes = degradados o ruido generados por código, sin personas. `exchange/` = directorios de intercambio con su resultado esperado del importador; `receipts/` = recibos Android frente a `exchange/valido-1/manifest.json` con el estado que Windows puede declarar; `sequences.json` = idempotencia y sustitución. Cancelación, permisos y espacio se prueban en integración. Regenerar: `python -m ivandra_photo_contract.fixtures`. Los bytes JPEG pueden variar con la versión de Pillow; manifiestos y resultados se recalculan.

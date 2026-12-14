@@ -1,0 +1,14 @@
+{
+  "protocol": "ivandra-photo-receipt",
+  "version": "0.2.0",
+  "transferId": "5dabf743-eec5-4d89-b413-8a13cd1966bc",
+  "manifestSha256": "828a95c75e74610ca89c174b341136829f52c13de153ce8b08ae4eb7ea22fb02",
+  "status": "DONE",
+  "code": "OK",
+  "photos": [
+    {
+      "id": "p1",
+      "code": "OK"
+    }
+  ]
+}
